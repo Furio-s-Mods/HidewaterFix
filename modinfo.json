@@ -1,0 +1,12 @@
+{
+  "type": "code",
+  "side": "client",
+  "modid": "hidewaterfix",
+  "name": "HideWater Fix",
+  "authors": ["Furio"],
+  "description": "Removes weird shadows in the water caused by hidewater mesh from boats",
+  "version": "1.0.0",
+    "dependencies": {
+    "game": "1.22.0"
+  }
+}

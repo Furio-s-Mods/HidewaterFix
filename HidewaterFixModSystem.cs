@@ -18,7 +18,7 @@ public class HidewaterFixModSystem : ModSystem
     }
 
     private static readonly ConditionalWeakTable<EntityShapeRenderer, FrameStamp> freshOpaqueFrames = new();
-    private static long currentFrameId;
+    private static long currentFrameId = 10;
 
     private ICoreClientAPI? capi;
     private Harmony? harmony;
@@ -57,12 +57,9 @@ public class HidewaterFixModSystem : ModSystem
 
     private static bool HideWaterOnRenderFramePrefix(EntityBehavior __instance)
     {
-        if (__instance.entity?.Properties?.Client?.Renderer is not EntityShapeRenderer esr)
-        {
-            return false;
-        }
-
-        return freshOpaqueFrames.TryGetValue(esr, out FrameStamp? stamp) && stamp.FrameId == currentFrameId;
+        return __instance.entity?.Properties?.Client?.Renderer is EntityShapeRenderer esr &&
+               freshOpaqueFrames.TryGetValue(esr, out FrameStamp? stamp) &&
+               stamp.FrameId == currentFrameId;
     }
 
     public override void Dispose()
@@ -76,7 +73,7 @@ public class HidewaterFixModSystem : ModSystem
         harmony = null;
         frameTracker = null;
         capi = null;
-        currentFrameId = 0;
+        currentFrameId = 10;
 
         base.Dispose();
     }

@@ -1,4 +1,4 @@
-# Hiewaterfix Mod
+# Hidewaterfix Mod
 
 This annoyed me for a while and finally I learned enough to tackle it.
 It's a rendering bug where boats near the edge of your screen sometimes leave a floating, hull-shaped cutout on the water surface.
